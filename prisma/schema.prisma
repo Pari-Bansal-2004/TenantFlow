@@ -4,10 +4,51 @@
 // Get a free hosted Postgres database in seconds: `npx create-db`
 
 generator client {
-  provider = "prisma-client"
+  provider = "prisma-client-js"
   output   = "../src/generated/prisma"
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "mysql"
+  url = env("DATABASE_URL")
+}
+
+model Provider {
+  id   Int  @id @default(autoincrement())
+  providerName   String  @unique
+  website  String?
+  description String?
+  isActive  Boolean  @default(true)
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  tenants  Tenant[]
+}
+
+model Tenant{
+  id Int @id @default(autoincrement())
+  tenantName  String
+  username  String @unique
+  password  String
+  tenantDomain  String?
+  providerId  Int
+  provider  Provider  @relation(fields: [providerId], references: [id])
+  assignedUser String?
+  tenantBuyDate  DateTime?
+  tenantExpiredDate DateTime?
+  rewnewDate DateTime?
+  isMailinTenant Boolean  @default(false)
+  isTenantCancelled  Boolean  @default(false)
+  isTenantBurned  Boolean @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Admin{
+  id Int @id @default(autoincrement())
+  name String
+  username  String @unique
+  email String @unique
+  password String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }

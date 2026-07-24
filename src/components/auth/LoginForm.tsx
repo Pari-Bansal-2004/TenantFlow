@@ -20,7 +20,7 @@ export default function LoginForm() {
     <Card className="w-full max-w-md rounded-2xl shadow-2xl border-0">
       <CardHeader className="space-y-2">
   <CardTitle className="text-center text-3xl font-bold">
-    Mailin Admin
+    Tenant Management
   </CardTitle>
 
   <p className="text-center text-sm text-slate-500">

@@ -1,6 +1,6 @@
 "use client";
 
-import { Building2, LayoutDashboard, LogOut, Settings, User } from "lucide-react";
+import { Building2, LayoutDashboard, LogOut, Server, Settings } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -11,14 +11,14 @@ const menuItems = [
     icon: LayoutDashboard,
   },
   {
+    title: "Providers",
+    href: "/providers",
+    icon: Server,
+  },
+  {
     title: "Tenants",
     href: "/tenants",
     icon: Building2,
-  },
-  {
-    title: "Users",
-    href: "/users",
-    icon: User,
   },
   {
     title: "Settings",
@@ -57,6 +57,7 @@ export default function Sidebar() {
       <div className="border-t border-slate-700 p-4">
         <button className="flex w-full items-center gap-3 rounded-xl px-4 py-3 hover:bg-slate-800">
           <LogOut size={20} />
+          Logout
         </button>
       </div>
     </aside>
