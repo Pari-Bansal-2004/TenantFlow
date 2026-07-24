@@ -1,0 +1,63 @@
+"use server";
+
+import { prisma } from "@/lib/prisma";
+import {
+  providerSchema,
+  ProviderFormData,
+} from "@/lib/validations/provider.schema";
+
+export async function createProvider(data: ProviderFormData) {
+  try {
+    const validatedData = providerSchema.parse(data);
+
+    const provider = await prisma.provider.create({
+      data: {
+        providerName: validatedData.providerName,
+        website: validatedData.website || null,
+        description: validatedData.description || null,
+        isActive: validatedData.isActive,
+      },
+    });
+
+    return {
+      success: true,
+      provider,
+    };
+  } catch (error) {
+    console.error("Create Provider Error:", error);
+
+    return {
+      success: false,
+      message: "Failed to create provider.",
+    };
+  }
+}
+
+export async function updateProvider(id: number, data: ProviderFormData) {
+  try {
+    const validatedData = providerSchema.parse(data);
+
+    await prisma.provider.update({
+      where: {
+        id,
+      },
+      data: {
+        providerName: validatedData.providerName,
+        website: validatedData.website || null,
+        description: validatedData.description || null,
+        isActive: validatedData.isActive,
+      },
+    });
+
+    return {
+      success: true,
+    };
+  } catch (error) {
+    console.error("Update Provider Error:", error);
+
+    return {
+      success: false,
+      message: "Failed to update provider.",
+    };
+  }
+}

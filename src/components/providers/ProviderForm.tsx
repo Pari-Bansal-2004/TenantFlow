@@ -5,21 +5,40 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
+import { ProviderFormData, providerSchema } from "@/lib/validations/provider.schema";
+import { useRouter } from "next/navigation";
+import { useTransition } from "react";
+import { Controller, useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { createProvider, updateProvider } from "@/actions/provider.actions";
 
 interface ProviderFormProps {
   isEdit?: boolean;
-  defaultValues?: {
-    providerName: string;
-    website: string;
-    description: string;
-    isActive: boolean;
-  };
+  defaultValues?: ProviderFormData;
+  providerId?: number;
 }
 
 export default function ProviderForm({
   isEdit = false,
+  providerId,
   defaultValues,
 }: ProviderFormProps) {
+  const router = useRouter();
+  const [isPending, startTransition] = useTransition();
+  const{
+    register,
+    control,
+    handleSubmit,
+    formState:{errors},
+  } = useForm<ProviderFormData>({
+    resolver:zodResolver(providerSchema),
+    defaultValues:{
+      providerName:defaultValues?.providerName ?? "",
+      website:defaultValues?.website ?? "",
+      description:defaultValues?.description ?? "",
+      isActive:defaultValues?.isActive ?? true,
+    },
+  });
   return (
     <div className="rounded-xl border bg-white p-6">
 
@@ -27,16 +46,37 @@ export default function ProviderForm({
         {isEdit ? "Edit Provider" : "Add New Provider"}
       </h2>
 
-      <form className="space-y-6">
+      <form className="space-y-6" onSubmit={handleSubmit((data)=>{
+        startTransition(async()=>{
+          const result = isEdit ? await updateProvider(providerId!, data) : await createProvider(data);
+          
+          if(result.success){
+            router.replace("/providers");
+          }
+          else{
+            alert(result.message);
+          }
+        });
+      })}>
 
         <div>
           <Label>Provider Name *</Label>
-          <Input placeholder="Enter provider name" defaultValue={defaultValues?.providerName} />
+          <Input placeholder="Enter provider name" {...register("providerName")} />
+          {errors.providerName && (
+            <p className="mt-1 text-sm text-red-500">
+              {errors.providerName.message}
+            </p>
+          )}
         </div>
 
         <div>
           <Label>Website</Label>
-          <Input placeholder="https://example.com" defaultValue={defaultValues?.website} />
+          <Input placeholder="https://example.com" {...register("website")} />
+          {errors.website && (
+            <p className="mt-1 text-sm text-red-500">
+              {errors.website.message}
+            </p>
+          )}
         </div>
 
         <div>
@@ -44,8 +84,13 @@ export default function ProviderForm({
           <Textarea
             placeholder="Enter provider description..."
             rows={4}
-            defaultValue={defaultValues?.description}
+            {...register("description")}
           />
+          {errors.description && (
+            <p className="mt-1 text-sm text-red-500">
+              {errors.description.message}
+            </p>
+          )}
         </div>
 
         <div className="flex items-center justify-between rounded-lg border p-4">
@@ -59,16 +104,18 @@ export default function ProviderForm({
             </p>
           </div>
 
-          <Switch defaultChecked={defaultValues?.isActive} />
+          <Controller control={control} name="isActive" render={({field})=>(
+            <Switch checked={field.value} onCheckedChange={field.onChange}/>
+          )}/>
         </div>
 
         <div className="flex justify-end gap-3">
 
-          <Button variant="outline">
+          <Button variant="outline" type="button">
             Cancel
           </Button>
 
-          <Button>
+          <Button type="submit" disabled={isPending}>
             {isEdit ? "Update Provider" : "Save Provider"}
           </Button>
 

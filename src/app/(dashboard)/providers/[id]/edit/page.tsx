@@ -1,6 +1,7 @@
-import { providers } from "@/constants/provider-data";
+
 import ProviderForm from "@/components/providers/ProviderForm";
 import { notFound } from "next/navigation";
+import { prisma } from "@/lib/prisma";
 
 interface Props {
   params: Promise<{
@@ -10,9 +11,11 @@ interface Props {
 
 export default async function EditProviderPage({ params }: Props) {
   const { id } = await params;
-  const provider = providers.find(
-    (item) => item.id === Number(id)
-  );
+  const provider = await prisma.provider.findUnique({
+    where: {
+      id: Number(id),
+    },
+  });
 
   if (!provider) {
     notFound();
@@ -26,10 +29,11 @@ export default async function EditProviderPage({ params }: Props) {
       </div>
       <ProviderForm
         isEdit
+        providerId={provider.id}
         defaultValues={{
           providerName: provider.providerName,
-          website: provider.website,
-          description: provider.description,
+          website: provider.website ?? "",
+          description: provider.description ?? "",
           isActive: provider.isActive,
         }}
       />
