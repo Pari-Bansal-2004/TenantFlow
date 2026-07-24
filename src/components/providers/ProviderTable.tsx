@@ -86,7 +86,7 @@ export default function ProviderTable({providers,}:ProviderTableProps) {
                     </Button>
                   </Link>
 
-                  <DeleteProviderDialog />
+                  <DeleteProviderDialog providerId={provider.id}/>
 
                 </div>
               </TableCell>

@@ -61,3 +61,24 @@ export async function updateProvider(id: number, data: ProviderFormData) {
     };
   }
 }
+
+export async function deleteProvider(id: number) {
+  try {
+    await prisma.provider.delete({
+      where: {
+        id,
+      },
+    });
+
+    return {
+      success: true,
+    };
+  } catch (error) {
+    console.error("Delete Provider Error:", error);
+
+    return {
+      success: false,
+      message: "Failed to delete provider.",
+    };
+  }
+}

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import ProviderStatusBadge from "@/components/providers/ProviderStatusBadge";
+import { prisma } from "@/lib/prisma";
 
 interface Props {
   params: Promise<{
@@ -12,9 +13,11 @@ interface Props {
 
 export default async function ProviderDetailsPage({ params }: Props) {
   const { id } = await params;
-  const provider = providers.find(
-    (item) => item.id === Number(id)
-  );
+  const provider = await prisma.provider.findUnique({
+    where: {
+      id: Number(id),
+    },
+  });
 
   if (!provider) {
     notFound();
@@ -46,17 +49,23 @@ export default async function ProviderDetailsPage({ params }: Props) {
           </div>
           <div>
             <p className="text-sm text-slate-500">Website</p>
-            <a
+            {provider.website ?(
+              <a
               href={provider.website}
               target="_blank"
+              rel="noopener noreferrer"
               className="mt-1 block text-blue-600 hover:underline"
             >
               {provider.website}
             </a>
+            ):(
+              <p className="mt-1 text-slate-500">-</p>
+            )}
+            
           </div>
           <div>
             <p className="text-sm text-slate-500">Description</p>
-            <p className="mt-1">{provider.description}</p>
+            <p className="mt-1">{provider.description ?? "-"}</p>
           </div>
 
           <div>
@@ -65,10 +74,18 @@ export default async function ProviderDetailsPage({ params }: Props) {
   </p>
 
   <p className="mt-1">
-    {provider.createdAt}
+    {provider.createdAt.toLocaleDateString()}
   </p>
 </div>
+<div>
+  <p className="text-sm text-slate-500">
+    Updated At
+  </p>
 
+  <p className="mt-1">
+    {provider.updatedAt.toLocaleDateString()}
+  </p>
+</div>
         </div>
       </div>
     </div>
