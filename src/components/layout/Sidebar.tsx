@@ -1,8 +1,10 @@
 "use client";
 
+import { logoutAdmin } from "@/actions/logout-actions";
 import { Building2, LayoutDashboard, LogOut, Server, Settings } from "lucide-react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { useTransition } from "react";
 
 const menuItems = [
   {
@@ -29,6 +31,17 @@ const menuItems = [
 
 export default function Sidebar() {
   const pathname = usePathname();
+  const router = useRouter();
+  const [ isPending, startTransition] = useTransition();
+  const handleLogout = () => {
+    startTransition(async () => {
+      const result = await logoutAdmin();
+      if (result.success) {
+        router.replace("/login");
+        router.refresh();
+      }
+    });
+  };
   return (
     <aside className="flex h-screen w-64 flex-col border-r border-slate-800 bg-gradient-to-b from-slate-900 to-slate-950 text-slate-200 sticky top-0">
       <div className="border-b border-slate-800 p-6">
@@ -66,9 +79,12 @@ export default function Sidebar() {
       </nav>
 
       <div className="border-t border-slate-800 p-4">
-        <button className="flex w-full items-center gap-3 rounded-lg px-3.5 py-2.5 text-sm font-medium text-slate-300 hover:bg-slate-800/50 hover:text-white transition-all">
+        <button className="flex w-full items-center gap-3 rounded-lg px-3.5 py-2.5 text-sm font-medium text-slate-300 hover:bg-slate-800/50 hover:text-white transition-all"
+        onClick={handleLogout}
+        disabled={isPending}
+        >
           <LogOut size={18} className="text-slate-400 hover:text-white transition-colors" />
-          Logout
+          {isPending ? "Logging out..." : "Logout"}
         </button>
       </div>
     </aside>
