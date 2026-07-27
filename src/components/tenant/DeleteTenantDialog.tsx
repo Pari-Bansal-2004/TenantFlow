@@ -1,5 +1,6 @@
 "use client";
 
+import { deleteTenant } from "@/actions/tenant.actions";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -14,8 +15,17 @@ import {
 
 import { Button } from "@/components/ui/button";
 import { Trash2 } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useTransition } from "react";
 
-export default function DeleteTenantDialog() {
+interface DeleteTenantDialogProps {
+  tenantId: number;
+}
+
+export default function DeleteTenantDialog({ tenantId }: DeleteTenantDialogProps) {
+
+  const router = useRouter();
+  const [isPending, startTransition] = useTransition();
   return (
     <AlertDialog>
       <AlertDialogTrigger>
@@ -40,8 +50,20 @@ export default function DeleteTenantDialog() {
             Cancel
           </AlertDialogCancel>
 
-          <AlertDialogAction className="bg-red-600 hover:bg-red-700">
-            Delete
+          <AlertDialogAction className="bg-red-600 hover:bg-red-700" disabled={isPending}
+           onClick={(e) => {
+            e.preventDefault();
+            startTransition(async () => {
+              const result = await deleteTenant(tenantId);
+              if (result.success) {
+                alert("Tenant deleted successfully.");
+                router.replace("/tenants");
+              } else {
+                alert(result.message);
+              }
+            });
+           }}>
+            {isPending ? "Deleting..." : "Delete"}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

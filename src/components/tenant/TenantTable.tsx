@@ -46,11 +46,11 @@ export default function TenantTable({ tenants }: TenantTableProps) {
                 {tenant.tenantName}
               </TableCell>
 
-              <TableCell>{tenant.providerName || "-"}</TableCell>
+              <TableCell>{tenant.provider?.providerName || "-"}</TableCell>
 
               <TableCell>{tenant.assignedUser}</TableCell>
 
-              <TableCell>{tenant.tenantExpiredDate || "-"}</TableCell>
+              <TableCell>{tenant.tenantExpiredDate ? new Date(tenant.tenantExpiredDate).toLocaleDateString() : "-"}</TableCell>
 
               <TableCell>
                 <div className="flex flex-wrap gap-2">
@@ -87,7 +87,7 @@ export default function TenantTable({ tenants }: TenantTableProps) {
                     </Button>
                   </Link>
 
-                  <DeleteTenantDialog />
+                  <DeleteTenantDialog tenantId={tenant.id} />
                 </div>
               </TableCell>
             </TableRow>

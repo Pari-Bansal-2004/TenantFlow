@@ -1,7 +1,16 @@
 import TenantForm from "@/components/tenant/TenantForm";
+import { prisma } from "@/lib/prisma";
 
 
-export default function NewTenantPage() {
+export default async function NewTenantPage() {
+  const providers = await prisma.provider.findMany({
+    where:{
+      isActive:true,
+    },
+    orderBy:{
+      providerName:"asc",
+    },
+  });
   return (
     <div className="space-y-6">
       <div>
@@ -14,7 +23,7 @@ export default function NewTenantPage() {
         </p>
       </div>
 
-      <TenantForm />
+      <TenantForm providers={providers} />
     </div>
   );
 }

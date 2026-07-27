@@ -11,17 +11,25 @@ import {
 } from "@/validations/tenant-schema";
 import { Switch } from "../ui/switch";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../ui/select";
-import { useState } from "react";
+import { useState, useTransition } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { createTenant, updateTenant } from "@/actions/tenant.actions";
 
+interface TenantFormProps{
+  isEdit?: boolean;
+  defaultValues?: TenantFormData;
+  providers:{
+    id: number;
+    providerName: string;
+  }[];
+}
 export default function TenantForm({
     isEdit = false,
     defaultValues,
-}: {
-  isEdit?: boolean;
-  defaultValues?: TenantFormData;
-}){
+    providers,
+}:TenantFormProps){
     const [showPassword, setShowPassword] = useState(false);
     const {
   register,
@@ -34,7 +42,7 @@ export default function TenantForm({
     tenantName: "",
     username: "",
     tenantDomain: "",
-    providerName: "",
+    providerId: 0,
     assignedUser: "",
     tenantBuyDate: "",
     tenantExpiredDate: "",
@@ -45,9 +53,31 @@ export default function TenantForm({
   }
 });
 
+const router = useRouter();
+const [isPending, startTransition] = useTransition();
+
 const onSubmit = (data: TenantFormData) => {
-  console.log(data);
-}
+  if(!isEdit && !data.password.trim()){
+    alert("Password is required");
+    return;
+  }
+  startTransition(async ()=>{
+    let result;
+    if(isEdit && defaultValues?.id){
+      result=await updateTenant(defaultValues.id,data);
+    }
+    else{
+      result = await createTenant(data);
+    }
+    if(result.success){
+      alert(
+        isEdit ? "Tenant updated successfully" : "Tenant created successfully"
+      );
+      router.replace("/tenants");
+    } else {
+      alert(result.message);
+    }
+  })}
   
   return (
     
@@ -127,18 +157,19 @@ const onSubmit = (data: TenantFormData) => {
         <div className="space-y-2">
           <Label>Provider Name</Label>
           <Controller
-            name="providerName"
+            name="providerId"
             control={control}
             render={({ field }) => (
-              <Select value={field.value} onValueChange={field.onChange}>
+              <Select value={field.value ? field.value.toString() : ""}  onValueChange={(value) => field.onChange(Number(value))}>
                 <SelectTrigger className="w-full">
                   <SelectValue placeholder="Select Provider" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="google">Google</SelectItem>
-                  <SelectItem value="microsoft">Microsoft</SelectItem>
-                  <SelectItem value="zoho">Zoho</SelectItem>
-                  <SelectItem value="other">Other</SelectItem>
+                  {providers.map((provider) => (
+                    <SelectItem key={provider.id} value={provider.id.toString()}>
+                      {provider.providerName}
+                    </SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
             )}
@@ -220,8 +251,8 @@ const onSubmit = (data: TenantFormData) => {
               Cancel
             </Button>
           </Link>
-          <Button type="submit">
-            {isEdit ? "Update Tenant" : "Save Tenant"}
+          <Button type="submit" disabled={isPending}>
+            {isPending ? "Saving..." : isEdit ? "Update Tenant" : "Save Tenant"}
           </Button>
         </div>
       </form>

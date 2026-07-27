@@ -1,7 +1,30 @@
 import TenantForm from "@/components/tenant/TenantForm";
+import { prisma } from "@/lib/prisma";
+import { notFound } from "next/navigation";
 
-
-export default function EditTenantPage() {
+interface Props{
+  params: Promise<{
+    id: string;
+  }>;
+}
+export default async function EditTenantPage({params}: Props) {
+  const {id} = await params;
+  const tenant = await prisma.tenant.findUnique({
+    where: {
+      id: Number(id),
+    },
+  });
+  if(!tenant){
+    notFound();
+  }
+  const providers = await prisma.provider.findMany({
+    where:{
+      isActive: true,
+    },
+    orderBy:{
+      providerName: "asc",
+    },
+  });
   return (
     <div className="space-y-6">
       <div>
@@ -15,19 +38,21 @@ export default function EditTenantPage() {
       </div>
 
       <TenantForm isEdit defaultValues={{
-         tenantName: "XYZ Corp",
-    username: "xyzadmin",
-    password: "password456",
-    tenantDomain: "xyzcorp.com",
-    providerName: "Microsoft",
-    assignedUser: "Ram",
-    tenantBuyDate: "2023-01-15",
-    tenantExpiredDate: "2026-07-15",
-    renewDate: "2026-06-15",
-    isMailinTenant: true,
-    isTenantCancelled: true,
-    isTenantBurned: false,
-      }}/>
+        id: tenant.id,
+         tenantName: tenant.tenantName,
+    username: tenant.username,
+    password: "",
+    tenantDomain: tenant.tenantDomain ??"",
+    providerId: tenant.providerId,
+    assignedUser: tenant.assignedUser ??"",
+    tenantBuyDate: tenant.tenantBuyDate ? tenant.tenantBuyDate.toISOString().split("T")[0] : "",
+    tenantExpiredDate: tenant.tenantExpiredDate ? tenant.tenantExpiredDate.toISOString().split("T")[0] : "",
+    renewDate: tenant.renewDate ? tenant.renewDate.toISOString().split("T")[0] : "",
+    isMailinTenant: tenant.isMailinTenant,
+    isTenantCancelled: tenant.isTenantCancelled,
+    isTenantBurned: tenant.isTenantBurned,
+      }}
+      providers={providers}/>
     </div>
   );
 }

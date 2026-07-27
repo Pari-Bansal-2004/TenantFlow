@@ -64,6 +64,20 @@ export async function updateProvider(id: number, data: ProviderFormData) {
 
 export async function deleteProvider(id: number) {
   try {
+    const tenantCount = await prisma.tenant.count({
+      where: {
+        providerId: id,
+      },
+    });
+
+    if (tenantCount > 0) {
+      return {
+        success: false,
+        message:
+          "This provider cannot be deleted because it is assigned to one or more tenants.",
+      };
+    }
+
     await prisma.provider.delete({
       where: {
         id,

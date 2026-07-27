@@ -35,7 +35,7 @@ model Tenant{
   assignedUser String?
   tenantBuyDate  DateTime?
   tenantExpiredDate DateTime?
-  rewnewDate DateTime?
+  renewDate DateTime?
   isMailinTenant Boolean  @default(false)
   isTenantCancelled  Boolean  @default(false)
   isTenantBurned  Boolean @default(false)

@@ -1,5 +1,6 @@
 "use client";
 
+import { deleteProvider } from "@/actions/provider.actions";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -14,8 +15,15 @@ import {
 
 import { Button } from "@/components/ui/button";
 import { Trash2 } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useTransition } from "react";
 
-export default function DeleteProviderDialog() {
+interface DeleteProviderDialogProps {
+  providerId: number;
+}
+export default function DeleteProviderDialog({ providerId }: DeleteProviderDialogProps) {
+  const router = useRouter();
+  const [isPending, startTransition] = useTransition();
   return (
     <AlertDialog>
       <AlertDialogTrigger>
@@ -40,8 +48,20 @@ export default function DeleteProviderDialog() {
             Cancel
           </AlertDialogCancel>
 
-          <AlertDialogAction className="bg-red-600 hover:bg-red-700">
-            Delete
+          <AlertDialogAction className="bg-red-600 hover:bg-red-700" disabled={isPending} 
+          onClick={(e)=>{
+            e.preventDefault();
+            startTransition(async () => {
+              const result = await deleteProvider(providerId);
+              if(result.success){
+                alert("Provider deleted successfully.");
+                router.replace("/providers")
+              }else{
+                alert(result.message);
+              }
+            })
+          }}>
+            {isPending ? "Deleting..." : "Delete"}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

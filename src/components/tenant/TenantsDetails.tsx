@@ -2,8 +2,28 @@ import { tenants } from "@/constants/tenant-data";
 import TenantStatusBadge from "./TenantStatusBadge";
 import Link from "next/link";
 import { Button } from "../ui/button";
-export default function TenantDetails() {
-  const tenant = tenants[0];
+
+interface TenantDetailsProps{
+    tenant:{
+        id:number;
+        tenantName:string;
+        username:string;
+        password:string;
+        tenantDomain:string | null;
+        assignedUser:string | null;
+        tenantBuyDate:Date | null;
+        tenantExpiredDate:Date | null;
+        renewDate:Date | null;
+        isMailinTenant:boolean;
+        isTenantCancelled:boolean;
+        isTenantBurned:boolean;
+        provider:{
+            providerName:string;
+        };
+    };
+}
+
+export default function TenantDetails({tenant}:TenantDetailsProps) {
 
   return (
     <div className="rounded-xl border bg-white p-6">
@@ -38,7 +58,7 @@ export default function TenantDetails() {
             </p>
 
             <p className="font-medium">
-                {tenant.password}
+                ********
             </p>
         </div>
 
@@ -58,7 +78,7 @@ export default function TenantDetails() {
             </p>
 
             <p className="font-medium">
-                {tenant.providerName}
+                {tenant.provider.providerName}
             </p>
         </div>
 
@@ -78,7 +98,7 @@ export default function TenantDetails() {
             </p>
 
             <p className="font-medium">
-                {tenant.tenantBuyDate}
+                {tenant.tenantBuyDate ? tenant.tenantBuyDate.toLocaleDateString() : "-"}
             </p>
         </div>
 
@@ -88,7 +108,7 @@ export default function TenantDetails() {
             </p>
 
             <p className="font-medium">
-                {tenant.tenantExpiredDate}
+                {tenant.tenantExpiredDate ? tenant.tenantExpiredDate.toLocaleDateString() : "-"}
             </p>
         </div>
 
@@ -98,7 +118,7 @@ export default function TenantDetails() {
             </p>
 
             <p className="font-medium">
-                {tenant.renewDate}
+                {tenant.renewDate ? tenant.renewDate.toLocaleDateString() : "-"}
             </p>
         </div>
       </div>
