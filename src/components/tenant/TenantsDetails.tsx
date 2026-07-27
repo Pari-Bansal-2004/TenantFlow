@@ -1,4 +1,4 @@
-import { tenants } from "@/constants/tenant-data";
+
 import TenantStatusBadge from "./TenantStatusBadge";
 import Link from "next/link";
 import { Button } from "../ui/button";

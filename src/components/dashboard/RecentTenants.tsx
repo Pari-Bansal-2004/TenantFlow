@@ -8,6 +8,8 @@ import {
   TableHeader,
   TableRow,
 } from "../ui/table";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
 export default async function RecentTenants() {
   const recentTenants = await prisma.tenant.findMany({
@@ -21,76 +23,85 @@ export default async function RecentTenants() {
   });
 
   return (
-    <div className="rounded-xl border bg-white p-6">
-      <h2 className="mb-4 text-xl font-semibold">
-        Recent Tenants
-      </h2>
+    <div className="rounded-2xl border border-slate-200/50 bg-white shadow-sm overflow-hidden">
+      <div className="flex items-center justify-between px-6 py-5 border-b border-slate-100">
+        <div>
+          <h2 className="text-lg font-semibold text-slate-900">
+            Recent Tenants
+          </h2>
+          <p className="text-sm text-slate-500 mt-0.5">Latest tenant additions</p>
+        </div>
+        <Link href="/tenants" className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors px-3 py-2 rounded-lg hover:bg-slate-50">
+          View all <ArrowRight size={14} />
+        </Link>
+      </div>
+      <div className="px-6 py-4">
+        <Table>
+          <TableHeader>
+            <TableRow className="hover:bg-transparent border-none">
+              <TableHead className="font-semibold text-slate-600 text-xs uppercase tracking-wider">Tenant</TableHead>
+              <TableHead className="font-semibold text-slate-600 text-xs uppercase tracking-wider">Provider</TableHead>
+              <TableHead className="font-semibold text-slate-600 text-xs uppercase tracking-wider">Assigned User</TableHead>
+              <TableHead className="font-semibold text-slate-600 text-xs uppercase tracking-wider">Expiry</TableHead>
+              <TableHead className="font-semibold text-slate-600 text-xs uppercase tracking-wider">Status</TableHead>
+            </TableRow>
+          </TableHeader>
 
-      <Table>
-        <TableHeader>
-          <TableRow>
-            <TableHead>Tenant</TableHead>
-            <TableHead>Provider</TableHead>
-            <TableHead>Assigned User</TableHead>
-            <TableHead>Expiry</TableHead>
-            <TableHead>Status</TableHead>
-          </TableRow>
-        </TableHeader>
+          <TableBody>
+            {recentTenants.map((tenant) => (
+              <TableRow key={tenant.id} className="border-slate-100 hover:bg-slate-50/50 transition-colors">
+                <TableCell className="font-medium text-slate-900">{tenant.tenantName}</TableCell>
 
-        <TableBody>
-          {recentTenants.map((tenant) => (
-            <TableRow key={tenant.id}>
-              <TableCell>{tenant.tenantName}</TableCell>
+                <TableCell className="text-slate-700">
+                  {tenant.provider?.providerName || "-"}
+                </TableCell>
 
-              <TableCell>
-                {tenant.provider.providerName}
-              </TableCell>
+                <TableCell className="text-slate-600">
+                  {tenant.assignedUser || "-"}
+                </TableCell>
 
-              <TableCell>
-                {tenant.assignedUser || "-"}
-              </TableCell>
+                <TableCell className="text-slate-600">
+                  {tenant.tenantExpiredDate
+                    ? tenant.tenantExpiredDate.toLocaleDateString()
+                    : "-"}
+                </TableCell>
 
-              <TableCell>
-                {tenant.tenantExpiredDate
-                  ? tenant.tenantExpiredDate.toLocaleDateString()
-                  : "-"}
-              </TableCell>
-
-              <TableCell>
-                <div className="flex flex-wrap gap-2">
-                  {tenant.isMailinTenant && (
-                    <TenantStatusBadge status="mailin" />
-                  )}
-
-                  {tenant.isTenantCancelled && (
-                    <TenantStatusBadge status="cancelled" />
-                  )}
-
-                  {tenant.isTenantBurned && (
-                    <TenantStatusBadge status="burned" />
-                  )}
-
-                  {!tenant.isTenantCancelled &&
-                    !tenant.isTenantBurned && (
-                      <TenantStatusBadge status="active" />
+                <TableCell>
+                  <div className="flex flex-wrap gap-2">
+                    {tenant.isMailinTenant && (
+                      <TenantStatusBadge status="mailin" />
                     )}
-                </div>
-              </TableCell>
-            </TableRow>
-          ))}
 
-          {recentTenants.length === 0 && (
-            <TableRow>
-              <TableCell
-                colSpan={5}
-                className="py-8 text-center text-slate-500"
-              >
-                No tenants found.
-              </TableCell>
-            </TableRow>
-          )}
-        </TableBody>
-      </Table>
+                    {tenant.isTenantCancelled && (
+                      <TenantStatusBadge status="cancelled" />
+                    )}
+
+                    {tenant.isTenantBurned && (
+                      <TenantStatusBadge status="burned" />
+                    )}
+
+                    {!tenant.isTenantCancelled &&
+                      !tenant.isTenantBurned && (
+                        <TenantStatusBadge status="active" />
+                      )}
+                  </div>
+                </TableCell>
+              </TableRow>
+            ))}
+
+            {recentTenants.length === 0 && (
+              <TableRow>
+                <TableCell
+                  colSpan={5}
+                  className="py-10 text-center text-slate-500"
+                >
+                  No tenants found.
+                </TableCell>
+              </TableRow>
+            )}
+          </TableBody>
+        </Table>
+      </div>
     </div>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "../ui/button";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 interface TenantPaginationProps {
   currentPage: number;
@@ -17,30 +18,38 @@ export default function TenantPagination({
   totalItems,
   itemsPerPage,
 }: TenantPaginationProps) {
-  const start = (currentPage - 1) * itemsPerPage + 1;
+  const start = totalItems === 0 ? 0 : (currentPage - 1) * itemsPerPage + 1;
   const end = Math.min(currentPage * itemsPerPage, totalItems);
 
   return (
-    <div className="mt-6 flex items-center justify-between">
-
-      <p className="text-sm text-slate-500">
-        Showing {start} to {end} of {totalItems} tenants
+    <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between rounded-2xl border border-slate-200/50 bg-white shadow-sm px-5 py-3.5">
+      <p className="text-sm text-slate-600">
+        Showing <span className="font-semibold text-slate-900">{start}</span> to{" "}
+        <span className="font-semibold text-slate-900">{end}</span> of{" "}
+        <span className="font-semibold text-slate-900">{totalItems}</span> tenants
       </p>
 
-      <div className="flex gap-2">
-
+      <div className="flex items-center gap-1">
         <Button
-          variant="outline"
+          variant="ghost"
+          size="icon-sm"
           disabled={currentPage === 1}
           onClick={() => setCurrentPage((prev) => prev - 1)}
+          className="text-slate-500 disabled:opacity-40"
         >
-          Previous
+          <ChevronLeft size={16} />
         </Button>
 
         {Array.from({ length: totalPages }, (_, index) => (
           <Button
             key={index}
-            variant={currentPage === index + 1 ? "default" : "outline"}
+            size="icon-sm"
+            variant={currentPage === index + 1 ? "default" : "ghost"}
+            className={
+              currentPage === index + 1
+                ? ""
+                : "text-slate-600 hover:text-slate-900"
+            }
             onClick={() => setCurrentPage(index + 1)}
           >
             {index + 1}
@@ -48,13 +57,14 @@ export default function TenantPagination({
         ))}
 
         <Button
-          variant="outline"
-          disabled={currentPage === totalPages}
+          variant="ghost"
+          size="icon-sm"
+          disabled={currentPage === totalPages || totalPages === 0}
           onClick={() => setCurrentPage((prev) => prev + 1)}
+          className="text-slate-500 disabled:opacity-40"
         >
-          Next
+          <ChevronRight size={16} />
         </Button>
-
       </div>
     </div>
   );

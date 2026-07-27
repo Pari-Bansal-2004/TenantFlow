@@ -2,38 +2,49 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { prisma } from "@/lib/prisma";
 import TenantsClient from "@/components/tenant/TenantsClient";
+import { Plus, Users } from "lucide-react";
 
 export default async function TenantsPage() {
-  const tenants = await prisma.tenant.findMany({
-    include: {
-      provider: true,
-    },
-    orderBy: {
-      createdAt: "desc",
-    },
-  });
+  const [tenants, providers] = await Promise.all([
+    prisma.tenant.findMany({
+      include: {
+        provider: true,
+      },
+      orderBy: {
+        createdAt: "desc",
+      },
+    }),
+    prisma.provider.findMany({
+      select: {
+        id: true,
+        providerName: true,
+      },
+      orderBy: {
+        providerName: "asc",
+      },
+    }),
+  ]);
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold">
+          <h1 className="text-3xl font-bold tracking-tight text-slate-900">
             Tenant Management
           </h1>
-
-          <p className="text-slate-500">
-            Manage all tenant records
+          <p className="mt-1.5 text-slate-600">
+            Manage all your tenant accounts, subscriptions and assignments
           </p>
         </div>
 
         <Link href="/tenants/new">
-          <Button>
-            + Add Tenant
+          <Button className="gap-2 shadow-sm">
+            <Plus size={16} /> Add Tenant
           </Button>
         </Link>
       </div>
 
-      <TenantsClient tenants={tenants} />
+      <TenantsClient tenants={tenants} providers={providers} />
     </div>
   );
 }

@@ -5,21 +5,34 @@ import { useEffect, useMemo, useState } from "react";
 import TenantFilters from "./TenantFilters";
 import TenantPagination from "./TenantPagination";
 import TenantTable from "./TenantTable";
+import { Prisma } from "@/generated/prisma";
+type Tenant = Prisma.TenantGetPayload<{
+  include: {
+    provider: true;
+  };
+}>; 
+
+interface ProviderOption {
+  id: number;
+  providerName: string;
+}
 
 interface TenantsClientProps {
-  tenants: any[];
+  tenants: Tenant[];
+  providers: ProviderOption[];
 }
 
 export default function TenantsClient({
   tenants,
+  providers,
 }: TenantsClientProps) {
   const [search, setSearch] = useState("");
 
   const [provider, setProvider] =
-    useState("All Providers");
+    useState("all");
 
   const [status, setStatus] =
-    useState("All Status");
+    useState("all");
 
   const [currentPage, setCurrentPage] =
     useState(1);
@@ -31,25 +44,22 @@ export default function TenantsClient({
       const matchesSearch =
         tenant.tenantName
           .toLowerCase()
-          .includes(search.toLowerCase());
+          .includes(search.toLowerCase()) ||
+        (tenant.tenantDomain?.toLowerCase().includes(search.toLowerCase()) ?? false) ||
+        (tenant.assignedUser?.toLowerCase().includes(search.toLowerCase()) ?? false);
 
       const matchesProvider =
-        provider === "All Providers" ||
-        tenant.provider?.providerName === provider;
+        provider === "all" ||
+        tenant.provider?.providerName?.toLowerCase() === provider.toLowerCase();
 
-      let tenantStatus = "Active";
-
-      if (tenant.isTenantCancelled) {
-        tenantStatus = "Cancelled";
-      } else if (tenant.isTenantBurned) {
-        tenantStatus = "Burned";
-      } else if (tenant.isMailinTenant) {
-        tenantStatus = "Mailin";
-      }
+      let isActive = !tenant.isTenantCancelled && !tenant.isTenantBurned;
 
       const matchesStatus =
-        status === "All Status" ||
-        tenantStatus === status;
+        status === "all" ||
+        (status === "active" && isActive) ||
+        (status === "mailin" && tenant.isMailinTenant) ||
+        (status === "burned" && tenant.isTenantBurned) ||
+        (status === "cancelled" && tenant.isTenantCancelled);
 
       return (
         matchesSearch &&
@@ -89,6 +99,7 @@ export default function TenantsClient({
         setProvider={setProvider}
         status={status}
         setStatus={setStatus}
+        providerOptions={providers}
       />
 
       <TenantPagination
