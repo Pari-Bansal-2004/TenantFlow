@@ -22,7 +22,6 @@ export default function LoginForm() {
     resolver: zodResolver(loginSchema),
   })
   const [showPassword, setShowPassword] = useState(false);
-  const [loading, setLoading] = useState(false);
   const handleLogin = (data: LoginFormData) => {
     startTransition(async()=>{
       const result = await loginAdmin(data);

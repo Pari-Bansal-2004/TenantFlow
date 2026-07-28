@@ -49,7 +49,7 @@ export default async function DashboardPage() {
             Dashboard
           </h1>
           <p className="mt-1.5 text-slate-600">
-            Welcome back, here's what's happening with your tenants today.
+            Welcome back, here&apos;s what &apos;s happening with your tenants today.
           </p>
         </div>
         <div className="flex items-center gap-3 text-sm text-slate-500">

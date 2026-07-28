@@ -52,7 +52,7 @@ export default function TenantsClient({
         provider === "all" ||
         tenant.provider?.providerName?.toLowerCase() === provider.toLowerCase();
 
-      let isActive = !tenant.isTenantCancelled && !tenant.isTenantBurned;
+      const isActive = !tenant.isTenantCancelled && !tenant.isTenantBurned;
 
       const matchesStatus =
         status === "all" ||

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { prisma } from "@/lib/prisma";
 import TenantsClient from "@/components/tenant/TenantsClient";
-import { Plus, Users } from "lucide-react";
+import { Plus} from "lucide-react";
 
 export default async function TenantsPage() {
   const [tenants, providers] = await Promise.all([

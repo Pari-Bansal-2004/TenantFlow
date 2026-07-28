@@ -16,7 +16,7 @@ export function generateToken(payload: JWTPayload) {
 export function verifyToken(token: string){
     try{
         return jwt.verify(token, JWT_SECRET) as JWTPayload;
-    }catch(error){
+    }catch{
         return null;
     }
 }
