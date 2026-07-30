@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Pencil, Trash2 } from "lucide-react";
+import { Pencil} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
 import { useTransition } from "react";
@@ -23,7 +23,7 @@ export default function AdminTable({
   admins,
 }: AdminTableProps) {
   const router = useRouter();
-  const [isPending, startTransition] = useTransition();
+  const [, startTransition] = useTransition();
   const handleDelete = (id: number) =>{
     startTransition(async () => {
       const result = await deleteAdmin(id);

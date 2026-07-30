@@ -10,6 +10,7 @@ import { useForm } from "react-hook-form";
 import { LoginFormData, loginSchema } from "@/validations/login-schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { loginAdmin } from "@/actions/login-actions";
+import Link from "next/link";
 
 export default function LoginForm() {
   const router = useRouter();
@@ -98,12 +99,9 @@ export default function LoginForm() {
     Remember Me
   </label>
 
-  <button
-    type="button"
-    className="text-blue-600 hover:underline"
-  >
+  <Link href="/forgot-password" className="text-blue-600 hover:underline">
     Forgot Password?
-  </button>
+  </Link>
 </div>
 
           <Button type="submit" className="h-11 w-full" disabled={isPending}>

@@ -49,6 +49,8 @@ model Admin{
   username  String @unique
   email String @unique
   password String
+  resetToken String?
+  resetTokenExpiry DateTime?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }

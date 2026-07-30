@@ -40,6 +40,7 @@ export async function createAdmin(data: CreateAdminFormData){
             message:"Admin created successfully.",
         };
     } catch(error){
+        console.error(error);
         return{
             success:false,
             message:"Something went wrong.",
