@@ -22,6 +22,23 @@ interface DashboardCardsProps {
 export default function DashboardCards({
   stats,
 }: DashboardCardsProps) {
+  const totalTenants = stats.totalTenants || 1;
+
+const activePercentage = Math.round(
+  (stats.activeTenants / totalTenants) * 100
+);
+
+const mailinPercentage = Math.round(
+  (stats.mailinTenants / totalTenants) * 100
+);
+
+const cancelledPercentage = Math.round(
+  (stats.cancelledTenants / totalTenants) * 100
+);
+
+const burnedPercentage = Math.round(
+  (stats.burnedTenants / totalTenants) * 100
+);
   const dashboardStats = [
     {
       title: "Total Providers",
@@ -30,8 +47,6 @@ export default function DashboardCards({
       icon: Building2,
       iconBg: "bg-violet-100",
       iconColor: "text-violet-600",
-      trend: "+12%",
-      trendUp: true,
     },
     {
       title: "Total Tenants",
@@ -40,47 +55,45 @@ export default function DashboardCards({
       icon: Users,
       iconBg: "bg-blue-100",
       iconColor: "text-blue-600",
-      trend: "+8%",
-      trendUp: true,
     },
     {
       title: "Active Tenants",
       value: stats.activeTenants,
-      description: "Currently active",
+      description: "of total tenants",
       icon: CheckCircle,
       iconBg: "bg-emerald-100",
       iconColor: "text-emerald-600",
-      trend: "+5%",
+      trend: `${activePercentage}%`,
       trendUp: true,
     },
     {
       title: "Mailin Tenants",
       value: stats.mailinTenants,
-      description: "Mailin enabled",
+      description: "of total tenants",
       icon: Mail,
       iconBg: "bg-cyan-100",
       iconColor: "text-cyan-600",
-      trend: "+24%",
+      trend: `${mailinPercentage}%`,  
       trendUp: true,
     },
     {
       title: "Cancelled",
       value: stats.cancelledTenants,
-      description: "Cancelled tenants",
+      description: "of total tenants",
       icon: Ban,
       iconBg: "bg-amber-100",
       iconColor: "text-amber-600",
-      trend: "-3%",
+      trend: `${cancelledPercentage}%`,  
       trendUp: false,
     },
     {
       title: "Burned",
       value: stats.burnedTenants,
-      description: "Burned tenants",
+      description: "of total tenants",
       icon: Flame,
       iconBg: "bg-rose-100",
       iconColor: "text-rose-600",
-      trend: "-1%",
+      trend: `${burnedPercentage}%`,  
       trendUp: false,
     },
   ];

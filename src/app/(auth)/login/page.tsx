@@ -1,4 +1,5 @@
 import LoginForm from "@/components/auth/LoginForm";
+import Image from "next/image";
 
 export default function LoginPage() {
   return (
@@ -6,6 +7,8 @@ export default function LoginPage() {
 
       {/* Left Section */}
       <div className="hidden lg:flex flex-col items-center justify-center bg-gradient-to-br from-blue-700 to-slate-900 text-white p-10">
+
+        <Image src="/images/mailin-logo.png" alt="Mailin" width={180} height={60} className="mx-auto mb-6" />
 
         <h1 className="text-5xl font-bold">
           Mailin Admin

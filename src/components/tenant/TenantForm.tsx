@@ -8,7 +8,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import {
   tenantSchema,
   type TenantFormData,
-} from "@/validations/tenant-schema";
+} from "@/lib/validations/tenant-schema";
 import { Switch } from "../ui/switch";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../ui/select";
 import { useState, useTransition } from "react";

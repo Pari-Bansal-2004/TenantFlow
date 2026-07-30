@@ -1,8 +1,8 @@
 "use server";
 
 import { prisma } from "@/lib/prisma";
-import { tenantSchema } from "@/validations/tenant-schema";
-import type { TenantFormData } from "@/validations/tenant-schema";
+import { tenantSchema } from "@/lib/validations/tenant-schema";
+import type { TenantFormData } from "@/lib/validations/tenant-schema";
 import bcrypt from "bcryptjs";
 import { createNotification } from "./notifications.actions";
 

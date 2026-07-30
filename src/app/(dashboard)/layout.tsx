@@ -1,6 +1,10 @@
 import Sidebar from "@/components/layout/Sidebar";
 import Navbar from "@/components/layout/Navbar";
 import React from "react";
+export const metadata = {
+    title: "Mailin Admin",
+    description: "Tenant Management System",
+}
 export default function DashboardLayout({
     children
 }:{children:React.ReactNode;

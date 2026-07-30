@@ -7,7 +7,7 @@ import { Label } from "../ui/label";
 import { Eye, EyeOff, Loader2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
-import { LoginFormData, loginSchema } from "@/validations/login-schema";
+import { LoginFormData, loginSchema } from "@/lib/validations/login-schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { loginAdmin } from "@/actions/login-actions";
 import Link from "next/link";

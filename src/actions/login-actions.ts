@@ -2,7 +2,7 @@
 
 import { generateToken } from "@/lib/jwt";
 import { prisma } from "@/lib/prisma";
-import { LoginFormData, loginSchema } from "@/validations/login-schema";
+import { LoginFormData, loginSchema } from "@/lib/validations/login-schema";
 import bcrypt from "bcryptjs";
 import { cookies } from "next/headers";
 
