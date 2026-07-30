@@ -6,6 +6,7 @@ import { verifyToken } from "@/lib/jwt";
 import { profileSchema, ProfileFormData } from "@/lib/validations/profile.schema";
 import { ChangePasswordFormData, changePasswordSchema } from "@/lib/validations/change-password.schema";
 import bcrypt from "bcryptjs";
+import { createNotification } from "./notifications.actions";
 export async function getCurrentAdmin() {
   try {
     const cookieStore = await cookies();
@@ -154,6 +155,10 @@ export async function changePassword(data: ChangePasswordFormData){
         password: hashedPassword,
       },
     });
+    await createNotification(
+      "Password Changed",
+      "Your account password has been changed successfully."
+    );
     return {
       success: true,
       message: "Password changed successfully.",

@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { createAdminSchema,updateAdminSchema,CreateAdminFormData,UpdateAdminFormData } from "@/lib/validations/admin.schema";
 import bcrypt from "bcryptjs";
 import { getCurrentAdmin } from "./profile.actions";
+import { createNotification } from "./notifications.actions";
 
 export async function createAdmin(data: CreateAdminFormData){
     try{
@@ -35,9 +36,13 @@ export async function createAdmin(data: CreateAdminFormData){
                 password:hashedPassword,
             },
         });
+        await createNotification(
+            "New Admin Added",
+            `Admin ${validatedData.name} has been added Sucessfully.`
+        );
         return{
             success:true,
-            message:"Admin created successfully.",
+            message:"Admin added successfully.",
         };
     } catch(error){
         console.error(error);
@@ -81,6 +86,10 @@ export async function updateAdmin(
                 email:validatedData.email,
             },
         });
+        await createNotification(
+            "Admin Updated",
+            `Admin ${validatedData.name} has been updated Sucessfully.`
+        );
         return{
             success:true,
             message:"Admin updated successfully.",
@@ -124,6 +133,10 @@ export async function deleteAdmin(id: number) {
         id,
       },
     });
+    await createNotification(
+      "Admin Deleted",
+      `Admin ${currentAdmin.name} has been deleted Sucessfully.`
+    );
 
     return {
       success: true,

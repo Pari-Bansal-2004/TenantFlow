@@ -5,6 +5,7 @@ import {
   providerSchema,
   ProviderFormData,
 } from "@/lib/validations/provider.schema";
+import { createNotification } from "./notifications.actions";
 
 export async function createProvider(data: ProviderFormData) {
   try {
@@ -18,6 +19,10 @@ export async function createProvider(data: ProviderFormData) {
         isActive: validatedData.isActive,
       },
     });
+    await createNotification(
+      "Provider Created",
+      `Provider ${provider.providerName} has been created Sucessfully.`
+    );
 
     return {
       success: true,
@@ -37,7 +42,7 @@ export async function updateProvider(id: number, data: ProviderFormData) {
   try {
     const validatedData = providerSchema.parse(data);
 
-    await prisma.provider.update({
+    const provider =await prisma.provider.update({
       where: {
         id,
       },
@@ -48,6 +53,10 @@ export async function updateProvider(id: number, data: ProviderFormData) {
         isActive: validatedData.isActive,
       },
     });
+    await createNotification(
+      "Provider Updated",
+      `Provider ${provider.providerName} has been updated Sucessfully.`
+    );
 
     return {
       success: true,
@@ -77,12 +86,28 @@ export async function deleteProvider(id: number) {
           "This provider cannot be deleted because it is assigned to one or more tenants.",
       };
     }
+    const provider = await prisma.provider.findUnique({
+      where:{
+        id,
+      },
+    });
+    if(!provider){
+      return{
+        success:false,
+        message:"Provider not found.",
+      };
+    }
+    const providerName = provider.providerName;
 
     await prisma.provider.delete({
       where: {
         id,
       },
     });
+    await createNotification(
+      "Provider Deleted",
+      `Provider ${providerName} has been deleted Sucessfully.`
+    );
 
     return {
       success: true,

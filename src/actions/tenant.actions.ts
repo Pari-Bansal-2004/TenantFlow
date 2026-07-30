@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { tenantSchema } from "@/validations/tenant-schema";
 import type { TenantFormData } from "@/validations/tenant-schema";
 import bcrypt from "bcryptjs";
+import { createNotification } from "./notifications.actions";
 
 export async function createTenant(data: TenantFormData) {
   try {
@@ -70,6 +71,10 @@ export async function createTenant(data: TenantFormData) {
         },
       },
     });
+    await createNotification(
+      "New Tenant Added",
+      `Tenant ${tenant.tenantName} has been added Sucessfully.`
+    );
 
     return {
       success: true,
@@ -178,6 +183,10 @@ export async function updateTenant(
         },
       },
     });
+    await createNotification(
+      "Tenant Updated",
+      `Tenant ${tenant.tenantName} has been updated Sucessfully.`
+    );
 
     return {
       success: true,
@@ -195,11 +204,15 @@ export async function updateTenant(
 
 export async function deleteTenant(id: number) {
   try {
-    await prisma.tenant.delete({
+    const tenant = await prisma.tenant.delete({
       where: {
         id,
       },
     });
+    await createNotification(
+      "Tenant Deleted",
+      `Tenant ${tenant.tenantName} has been deleted Sucessfully.`
+    );
 
     return {
       success: true,

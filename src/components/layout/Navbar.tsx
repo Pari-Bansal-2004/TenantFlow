@@ -2,6 +2,7 @@ import { Bell, Search } from "lucide-react";
 import { Input } from "../ui/input";
 import { getCurrentAdmin } from "@/actions/profile.actions";
 import SearchBar from "./SearchBar";
+import NotificationDropDown from "./NotificationDropDown";
 
 export default async function Navbar() {
   const admin = await getCurrentAdmin();
@@ -11,10 +12,10 @@ export default async function Navbar() {
         <SearchBar/>
       </div>
       <div className="flex items-center gap-4">
-        <button className="relative rounded-full p-2 text-slate-600 hover:bg-slate-100 transition-colors">
-          <Bell size={20} />
-          <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-red-500"></span>
-        </button>
+        <div className="flex items-center gap-3 pl-4 border-l border-slate-200">
+          <NotificationDropDown/>
+        </div>
+        
     
       <div className="flex items-center gap-3 pl-4 border-l border-slate-200">
         <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-blue-600 font-semibold text-white shadow-sm">
