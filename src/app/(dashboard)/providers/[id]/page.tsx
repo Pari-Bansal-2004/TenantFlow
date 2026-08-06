@@ -87,6 +87,14 @@ export default async function ProviderDetailsPage({ params }: Props) {
   </p>
 </div>
         </div>
+
+        <div className="mt-8 flex justify-end gap-3">
+          <Link href="/providers">
+          <Button>
+            Back
+          </Button>
+        </Link>
+        </div>
       </div>
     </div>
   );

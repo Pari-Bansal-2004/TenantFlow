@@ -9,6 +9,7 @@ import { useForm } from "react-hook-form";
 import { ChangePasswordFormData, changePasswordSchema } from "@/lib/validations/change-password.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { changePassword } from "@/actions/profile.actions";
+import Link from "next/link";
 
 export default function ChangePasswordForm() {
   const [isPending,startTransition] = useTransition();
@@ -45,7 +46,7 @@ export default function ChangePasswordForm() {
 
         <div className="space-y-5">
 
-          <div>
+          <div className="space-y-2">
             <Label>Current Password</Label>
             <Input
               {...register("currentPassword")}
@@ -59,7 +60,7 @@ export default function ChangePasswordForm() {
             )}
           </div>
 
-          <div>
+          <div className="space-y-2">
             <Label>New Password</Label>
             <Input
               {...register("newPassword")}
@@ -73,7 +74,7 @@ export default function ChangePasswordForm() {
             )}
           </div>
 
-          <div>
+          <div className="space-y-2">
             <Label>Confirm Password</Label>
             <Input
               {...register("confirmPassword")}
@@ -88,10 +89,18 @@ export default function ChangePasswordForm() {
           </div>
 
         </div>
-
-        <Button disabled={isPending} type="submit">
+        <div className="col-span-1 lg:col-span-2 xl:col-span-3 flex justify-end gap-3 mt-4">
+                          <Link href="/settings">
+                            <Button type="button" variant="outline">
+                              Cancel
+                            </Button>
+                          </Link>
+                          <Button disabled={isPending} type="submit">
           {isPending ? "Updating..." : "Update Password"}
         </Button>
+                        </div>
+
+        
         </form>
       </CardContent>
     </Card>

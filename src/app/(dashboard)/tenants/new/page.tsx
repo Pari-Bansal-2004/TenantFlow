@@ -1,3 +1,4 @@
+import BulkImport from "@/components/tenant/BulkImport";
 import TenantForm from "@/components/tenant/TenantForm";
 import { prisma } from "@/lib/prisma";
 
@@ -22,7 +23,11 @@ export default async function NewTenantPage() {
           Create a new tenant.
         </p>
       </div>
+      <BulkImport />
 
+      <div className="my-6 text-center text-sm text-slate-400">
+        OR
+      </div>
       <TenantForm providers={providers} />
     </div>
   );

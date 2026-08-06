@@ -6,6 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ProfileFormData } from "@/lib/validations/profile.schema";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTransition } from "react";
 import { useForm } from "react-hook-form";
@@ -53,7 +54,7 @@ export default function ProfileForm({ admin }: ProfileFormProps) {
 
         <div className="grid gap-6 md:grid-cols-2">
 
-          <div>
+          <div  className="space-y-2">
             <Label>Name</Label>
 
             <Input
@@ -64,7 +65,7 @@ export default function ProfileForm({ admin }: ProfileFormProps) {
             )}
           </div>
 
-          <div>
+          <div  className="space-y-2">
             <Label>Username</Label>
 
             <Input
@@ -75,7 +76,7 @@ export default function ProfileForm({ admin }: ProfileFormProps) {
             )}
           </div>
 
-          <div className="md:col-span-2">
+          <div className="md:col-span-2 space-y-2">
             <Label>Email</Label>
 
             <Input
@@ -89,9 +90,18 @@ export default function ProfileForm({ admin }: ProfileFormProps) {
 
         </div>
 
-        <Button disabled={isPending} type="submit">
+        <div className="col-span-1 lg:col-span-2 xl:col-span-3 flex justify-end gap-3 mt-4">
+                  <Link href="/settings">
+                    <Button type="button" variant="outline">
+                      Back
+                    </Button>
+                  </Link>
+                  <Button disabled={isPending} type="submit">
           {isPending ? "Saving..." : "Save Changes"}
         </Button>
+                </div>
+
+        
         </form>
 
       </CardContent>

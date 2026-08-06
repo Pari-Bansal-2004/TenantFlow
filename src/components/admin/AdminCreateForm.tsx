@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { createAdminSchema,CreateAdminFormData } from "@/lib/validations/admin.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTransition } from "react";
 import { useForm } from "react-hook-form";
@@ -121,9 +122,18 @@ export default function AdminCreateForm() {
 
         </div>
 
-        <Button disabled={isPending} type="submit">
+        <div className="col-span-1 lg:col-span-2 xl:col-span-3 flex justify-end gap-3 mt-4">
+                  <Link href="/settings/admin">
+                    <Button type="button" variant="outline">
+                      Cancel
+                    </Button>
+                  </Link>
+                  <Button disabled={isPending} type="submit">
           {isPending ? "Saving..." : "Save Admin"}
         </Button>
+                          </div>
+
+        
         </form>
       </CardContent>
     </Card>

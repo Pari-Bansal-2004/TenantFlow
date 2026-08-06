@@ -11,6 +11,7 @@ import { useTransition } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { createProvider, updateProvider } from "@/actions/provider.actions";
+import Link from "next/link";
 
 interface ProviderFormProps {
   isEdit?: boolean;
@@ -59,7 +60,7 @@ export default function ProviderForm({
         });
       })}>
 
-        <div>
+        <div className="space-y-2">
           <Label>Provider Name *</Label>
           <Input placeholder="Enter provider name" {...register("providerName")} />
           {errors.providerName && (
@@ -69,7 +70,7 @@ export default function ProviderForm({
           )}
         </div>
 
-        <div>
+        <div className="space-y-2">
           <Label>Website</Label>
           <Input placeholder="https://example.com" {...register("website")} />
           {errors.website && (
@@ -79,7 +80,7 @@ export default function ProviderForm({
           )}
         </div>
 
-        <div>
+        <div className="space-y-2">
           <Label>Description</Label>
           <Textarea
             placeholder="Enter provider description..."
@@ -111,9 +112,11 @@ export default function ProviderForm({
 
         <div className="flex justify-end gap-3">
 
-          <Button variant="outline" type="button">
-            Cancel
-          </Button>
+          <Link href="/providers">
+                      <Button type="button" variant="outline">
+                        Cancel
+                      </Button>
+                    </Link>
 
           <Button type="submit" disabled={isPending}>
             {isEdit ? "Update Provider" : "Save Provider"}

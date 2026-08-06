@@ -31,13 +31,19 @@ export default async function AdminManagementPage() {
             Create and manage administrator accounts.
           </p>
         </div>
+<div className="mt-8 flex justify-end gap-3">
+        <Link href="/settings">
+          <Button variant="outline">
+            Back
+          </Button>
+        </Link>
 
         <Link href="/settings/admin/new">
           <Button>
             Add Admin
           </Button>
         </Link>
-
+</div>
       </div>
 
       <AdminTable admins={admins} />
