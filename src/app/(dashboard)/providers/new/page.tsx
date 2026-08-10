@@ -1,3 +1,4 @@
+import BulkProviderImport from "@/components/providers/BulkProviderImport";
 import ProviderForm from "@/components/providers/ProviderForm";
 
 export default function AddProviderPage() {
@@ -14,7 +15,12 @@ export default function AddProviderPage() {
         </p>
       </div>
 
-      <ProviderForm />
+      
+      <div className="space-y-6">
+        <ProviderForm />
+        <BulkProviderImport />
+        
+      </div>
 
     </div>
   );

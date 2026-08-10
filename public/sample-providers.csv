@@ -1,0 +1,4 @@
+Provider Name, website, Description, IsActive
+AWS, https://aws.amazon.com, Amazon web services, Yes
+Azure, https://azure.microsoft.com, microsoft Azure, Yes
+Google Cloud, https://cloud.google.com, Google Cloud Platform, Yes
