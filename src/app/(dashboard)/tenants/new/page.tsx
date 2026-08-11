@@ -25,9 +25,6 @@ export default async function NewTenantPage() {
       </div>
       <BulkImport />
 
-      <div className="my-6 text-center text-sm text-slate-400">
-        OR
-      </div>
       <TenantForm providers={providers} />
     </div>
   );

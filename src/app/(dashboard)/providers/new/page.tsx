@@ -17,8 +17,9 @@ export default function AddProviderPage() {
 
       
       <div className="space-y-6">
-        <ProviderForm />
         <BulkProviderImport />
+        <ProviderForm />
+        
         
       </div>
 

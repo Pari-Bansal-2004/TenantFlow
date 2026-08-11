@@ -26,11 +26,13 @@ export default function DeleteProviderDialog({ providerId }: DeleteProviderDialo
   const [isPending, startTransition] = useTransition();
   return (
     <AlertDialog>
-      <AlertDialogTrigger>
-        <Button size="icon" variant="destructive">
-          <Trash2 size={16} />
-        </Button>
-      </AlertDialogTrigger>
+      <AlertDialogTrigger
+  render={
+    <Button size="icon" variant="destructive">
+      <Trash2 size={16} />
+    </Button>
+  }
+/>
 
       <AlertDialogContent>
         <AlertDialogHeader>
