@@ -44,31 +44,31 @@ const settingsCards = [
 
 export default function SettingsPage() {
   return (
-    <div className="space-y-8">
+    <div className="space-y-6 sm:space-y-8">
       <div>
-        <h1 className="text-3xl font-bold text-slate-800">
+        <h1 className="text-2xl sm:text-3xl font-bold text-slate-800">
           Settings
         </h1>
 
-        <p className="mt-2 text-slate-500">
+        <p className="mt-2 text-sm sm:text-base text-slate-500">
           Manage your account and application settings.
         </p>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="grid gap-4 sm:gap-6 sm:grid-cols-2">
         {settingsCards.map((item) => {
           const Icon = item.icon;
 
           return (
             <div
               key={item.title}
-              className="rounded-xl border bg-white p-6 shadow-sm transition hover:shadow-md"
+              className="rounded-xl border bg-white p-4 sm:p-6 shadow-sm transition hover:shadow-md"
             >
               <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-blue-100 text-blue-600">
                 <Icon size={24} />
               </div>
 
-              <h2 className="text-lg font-semibold">
+              <h2 className="text-base sm:text-lg font-semibold">
                 {item.title}
               </h2>
 
@@ -77,7 +77,7 @@ export default function SettingsPage() {
               </p>
 
               <Link href={item.href}>
-                <Button className="mt-6">
+                <Button className="mt-6 text-sm">
                   {item.button}
                 </Button>
               </Link>

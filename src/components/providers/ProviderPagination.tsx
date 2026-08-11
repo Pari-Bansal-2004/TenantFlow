@@ -27,8 +27,8 @@ export default function ProviderPagination({
   );
 
   return (
-    <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between rounded-2xl border border-slate-200/50 bg-white shadow-sm px-5 py-3.5">
-      <p className="text-sm text-slate-600">
+    <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between rounded-2xl border border-slate-200/50 bg-white shadow-sm px-4 sm:px-5 py-3.5">
+      <p className="text-xs sm:text-sm text-slate-600">
         Showing <span className="font-semibold text-slate-900">{start}</span> to{" "}
         <span className="font-semibold text-slate-900">{end}</span> of{" "}
         <span className="font-semibold text-slate-900">{totalItems}</span> providers

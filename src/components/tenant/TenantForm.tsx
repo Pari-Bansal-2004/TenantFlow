@@ -81,14 +81,14 @@ const onSubmit = (data: TenantFormData) => {
   
   return (
     
-    <div className="rounded-xl border bg-white p-6">
-      <h2 className="mb-6 text-2xl font-semibold">
+    <div className="rounded-xl border bg-white p-4 sm:p-6">
+      <h2 className="mb-6 text-xl sm:text-2xl font-semibold">
         {isEdit ? "Edit Tenant" : "Add New Tenant"}
       </h2>
 
       <form
         onSubmit={handleSubmit(onSubmit)}
-        className="grid grid-cols-1 gap-6 lg:grid-cols-2 xl:grid-cols-3"
+        className="grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-2 xl:grid-cols-3"
       >
 
         <div className="space-y-2">
@@ -209,13 +209,13 @@ const onSubmit = (data: TenantFormData) => {
         </div>
 
         {/* Switches row */}
-        <div className="col-span-1 lg:col-span-2 xl:col-span-3 grid grid-cols-1 gap-4 md:grid-cols-3 mt-2">
+        <div className="col-span-1 lg:col-span-2 xl:col-span-3 grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-3 mt-2">
           <Controller
             name="isMailinTenant"
             control={control}
             render={({ field }) => (
-              <div className="flex items-center justify-between rounded-lg border p-4">
-                <Label>Is Mailin Tenant</Label>
+              <div className="flex items-center justify-between rounded-lg border p-3 sm:p-4">
+                <Label className="text-sm">Is Mailin Tenant</Label>
                 <Switch checked={field.value} onCheckedChange={field.onChange} />
               </div>
             )}
@@ -225,8 +225,8 @@ const onSubmit = (data: TenantFormData) => {
             name="isTenantBurned"
             control={control}
             render={({ field }) => (
-              <div className="flex items-center justify-between rounded-lg border p-4">
-                <Label>Is Tenant Burned</Label>
+              <div className="flex items-center justify-between rounded-lg border p-3 sm:p-4">
+                <Label className="text-sm">Is Tenant Burned</Label>
                 <Switch checked={field.value} onCheckedChange={field.onChange} />
               </div>
             )}
@@ -236,8 +236,8 @@ const onSubmit = (data: TenantFormData) => {
             name="isTenantCancelled"
             control={control}
             render={({ field }) => (
-              <div className="flex items-center justify-between rounded-lg border p-4">
-                <Label>Is Tenant Cancelled</Label>
+              <div className="flex items-center justify-between rounded-lg border p-3 sm:p-4">
+                <Label className="text-sm">Is Tenant Cancelled</Label>
                 <Switch checked={field.value} onCheckedChange={field.onChange} />
               </div>
             )}
@@ -245,13 +245,13 @@ const onSubmit = (data: TenantFormData) => {
         </div>
 
         {/* Action buttons */}
-        <div className="col-span-1 lg:col-span-2 xl:col-span-3 flex justify-end gap-3 mt-4">
-          <Link href="/tenants">
-            <Button type="button" variant="outline">
+        <div className="col-span-1 lg:col-span-2 xl:col-span-3 flex flex-col-reverse sm:flex-row justify-end gap-2 sm:gap-3 mt-4">
+          <Link href="/tenants" className="w-full sm:w-auto">
+            <Button type="button" variant="outline" className="w-full sm:w-auto text-sm">
               Cancel
             </Button>
           </Link>
-          <Button type="submit" disabled={isPending}>
+          <Button type="submit" disabled={isPending} className="w-full sm:w-auto text-sm">
             {isPending ? "Saving..." : isEdit ? "Update Tenant" : "Save Tenant"}
           </Button>
         </div>

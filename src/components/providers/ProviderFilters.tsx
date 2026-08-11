@@ -19,7 +19,7 @@ interface ProviderFiltersProps{
 
 export default function ProviderFilters({search,setSearch,status,setStatus}:ProviderFiltersProps) {
   return (
-    <div className="rounded-2xl border border-slate-200/50 bg-white shadow-sm p-5">
+    <div className="rounded-2xl border border-slate-200/50 bg-white shadow-sm p-4 sm:p-5">
       <div className="flex items-center gap-2 mb-4">
         <Filter size={16} className="text-slate-500" />
         <p className="text-sm font-semibold text-slate-700">Filters</p>
@@ -32,13 +32,13 @@ export default function ProviderFilters({search,setSearch,status,setStatus}:Prov
             placeholder="Search by provider name..."
             value={search}
             onChange={(e)=>setSearch(e.target.value)}
-            className="pl-9 bg-slate-50 border-slate-200 focus:bg-white"
+            className="pl-9 bg-slate-50 border-slate-200 focus:bg-white text-sm"
           />
         </div>
 
-        <div className="flex gap-3 ml-auto w-full md:w-auto">
+        <div className="flex flex-col sm:flex-row gap-3 ml-auto w-full md:w-auto">
           <Select value={status} onValueChange={(value) => setStatus(value ?? "all")}>
-            <SelectTrigger className="w-full md:w-40 bg-slate-50 border-slate-200">
+            <SelectTrigger className="w-full md:w-40 bg-slate-50 border-slate-200 text-sm">
               <SelectValue placeholder="All Status">
                 {(state) => {
                   const val = state.value ?? "all";

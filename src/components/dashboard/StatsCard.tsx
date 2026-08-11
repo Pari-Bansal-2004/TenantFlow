@@ -25,18 +25,18 @@ export default function StatsCard({
 }: StatsCardProps) {
     return(
         <Card className="group transition-all duration-300 hover:shadow-xl hover:-translate-y-0.5 border border-slate-200/50 bg-white">
-            <CardContent className="p-5">
-                <div className="flex items-start justify-between">
-                    <div className="space-y-3">
+            <CardContent className="p-4 sm:p-5">
+                <div className="flex items-start justify-between gap-3">
+                    <div className="space-y-2 sm:space-y-3 min-w-0">
                         <div>
-                            <p className="text-sm font-medium text-slate-500">
+                            <p className="text-xs sm:text-sm font-medium text-slate-500">
                                 {title}
                             </p>
-                            <h2 className="mt-1.5 text-3xl font-bold tracking-tight text-slate-900">
+                            <h2 className="mt-1.5 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
                                 {value}
                             </h2>
                         </div>
-                        <div className="flex items-center gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
                             {trend && (
                                 <div className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium ${
                                     trendUp 
@@ -52,7 +52,7 @@ export default function StatsCard({
                             </p>
                         </div>
                     </div>
-                    <div className={`rounded-2xl ${iconBg} p-3.5 ${iconColor} transition-transform duration-300 group-hover:scale-110`}>
+                    <div className={`rounded-xl sm:rounded-2xl ${iconBg} p-2.5 sm:p-3.5 ${iconColor} transition-transform duration-300 group-hover:scale-110 flex-shrink-0`}>
                         {icon}
                     </div>
                 </div>

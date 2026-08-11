@@ -25,14 +25,13 @@ export default function DeleteAdminDialog({
   return (
     <AlertDialog>
 
-      <AlertDialogTrigger>
-        <Button
-          variant="destructive"
-          size="icon"
-        >
-          <Trash2 size={16} />
-        </Button>
-      </AlertDialogTrigger>
+      <AlertDialogTrigger
+  render={
+    <Button variant="destructive" size="icon">
+      <Trash2 size={16} />
+    </Button>
+  }
+/>
 
       <AlertDialogContent>
 

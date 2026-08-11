@@ -35,58 +35,62 @@ export default function AdminTable({
   }
   return (
     <div className="overflow-hidden rounded-xl border bg-white shadow-sm">
-      <table className="w-full">
-        <thead className="bg-slate-100">
-          <tr>
-            <th className="px-6 py-3 text-left">Name</th>
-            <th className="px-6 py-3 text-left">Username</th>
-            <th className="px-6 py-3 text-left">Email</th>
-            <th className="px-6 py-3 text-right">Actions</th>
-          </tr>
-        </thead>
+      <div className="overflow-x-auto">
+        <div className="min-w-[640px]">
+          <table className="w-full">
+            <thead className="bg-slate-100">
+              <tr>
+                <th className="px-4 sm:px-6 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Name</th>
+                <th className="px-4 sm:px-6 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Username</th>
+                <th className="px-4 sm:px-6 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Email</th>
+                <th className="px-4 sm:px-6 py-3 text-right text-xs font-semibold text-slate-600 uppercase tracking-wider">Actions</th>
+              </tr>
+            </thead>
 
-        <tbody>
-          {admins.map((admin) => (
-            <tr
-              key={admin.id}
-              className="border-t"
-            >
-              <td className="px-6 py-4">
-                {admin.name}
-              </td>
+            <tbody>
+              {admins.map((admin) => (
+                <tr
+                  key={admin.id}
+                  className="border-t hover:bg-slate-50/50 transition-colors"
+                >
+                  <td className="px-4 sm:px-6 py-4 text-sm text-slate-900">
+                    {admin.name}
+                  </td>
 
-              <td className="px-6 py-4">
-                {admin.username}
-              </td>
+                  <td className="px-4 sm:px-6 py-4 text-sm text-slate-700">
+                    {admin.username}
+                  </td>
 
-              <td className="px-6 py-4">
-                {admin.email}
-              </td>
+                  <td className="px-4 sm:px-6 py-4 text-sm text-slate-600 whitespace-nowrap">
+                    {admin.email}
+                  </td>
 
-              <td className="px-6 py-4">
-                <div className="flex justify-end gap-2">
+                  <td className="px-4 sm:px-6 py-4">
+                    <div className="flex justify-end gap-2">
 
-                  <Link
-                    href={`/settings/admin/${admin.id}/edit`}
-                  >
-                    <Button
-                      variant="outline"
-                      size="icon"
-                    >
-                      <Pencil size={16} />
-                    </Button>
-                  </Link>
+                      <Link
+                        href={`/settings/admin/${admin.id}/edit`}
+                      >
+                        <Button
+                          variant="outline"
+                          size="icon-sm"
+                        >
+                          <Pencil size={14} />
+                        </Button>
+                      </Link>
 
-                  <DeleteAdminDialog
-  onDelete={() => handleDelete(admin.id)}
-/>
+                      <DeleteAdminDialog
+      onDelete={() => handleDelete(admin.id)}
+    />
 
-                </div>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
   );
 }

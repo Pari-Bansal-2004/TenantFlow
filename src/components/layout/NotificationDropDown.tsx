@@ -36,7 +36,7 @@ useEffect(() => {
       </button>
 
       {open && (
-        <div className="absolute right-0 mt-2 w-80 rounded-xl border bg-white shadow-lg z-50">
+        <div className="absolute right-0 mt-2 w-[calc(100vw-2rem)] sm:w-80 max-w-[20rem] rounded-xl border bg-white shadow-lg z-50">
           <div className="border-b p-4">
             <h3 className="font-semibold">
               Notifications

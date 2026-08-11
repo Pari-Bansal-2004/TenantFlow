@@ -20,30 +20,30 @@ export default async function AdminManagementPage() {
   return (
     <div className="space-y-6">
 
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
 
         <div>
-          <h1 className="text-3xl font-bold text-slate-800">
+          <h1 className="text-2xl sm:text-3xl font-bold text-slate-800">
             Admin Management
           </h1>
 
-          <p className="mt-2 text-slate-500">
+          <p className="mt-1.5 text-sm sm:text-base text-slate-500">
             Create and manage administrator accounts.
           </p>
         </div>
-<div className="mt-8 flex justify-end gap-3">
-        <Link href="/settings">
-          <Button variant="outline">
-            Back
-          </Button>
-        </Link>
+        <div className="flex justify-start sm:justify-end gap-2 sm:gap-3 flex-wrap">
+          <Link href="/settings">
+            <Button variant="outline" className="text-sm">
+              Back
+            </Button>
+          </Link>
 
-        <Link href="/settings/admin/new">
-          <Button>
-            Add Admin
-          </Button>
-        </Link>
-</div>
+          <Link href="/settings/admin/new">
+            <Button className="text-sm">
+              Add Admin
+            </Button>
+          </Link>
+        </div>
       </div>
 
       <AdminTable admins={admins} />
