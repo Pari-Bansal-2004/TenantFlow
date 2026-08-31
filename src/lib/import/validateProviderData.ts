@@ -1,3 +1,5 @@
+import { getCellValue } from "./getCellValue";
+
 interface ValidationResult {
   validData: any[];
   errors: string[];
@@ -15,7 +17,7 @@ export function validateProviderData(
     const rowErrors: string[] = [];
 
     const providerName = String(
-      row["Provider Name"] ?? ""
+      getCellValue(row, "Provider Name") ?? ""
     ).trim();
 
     if (!providerName) {

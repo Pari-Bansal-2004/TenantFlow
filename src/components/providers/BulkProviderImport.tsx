@@ -14,6 +14,7 @@ import { Button } from "../ui/button";
 
 import { parseExcel } from "@/lib/import/parseExcel";
 import { validateProviderData } from "@/lib/import/validateProviderData";
+import { getCellValue } from "@/lib/import/getCellValue";
 
 import {
   bulkImportProviders,
@@ -122,7 +123,8 @@ export default function BulkProviderImport() {
               const providerNames = validData.map(
                 (row) =>
                   String(
-                    row["Provider Name"] ?? ""
+                    getCellValue(row, "Provider Name") ??
+                      ""
                   )
                     .trim()
                     .toLowerCase()
@@ -142,45 +144,37 @@ export default function BulkProviderImport() {
 
                 return;
               }
-const getCellValue = (row: any, columnName: string) => {
-  const key = Object.keys(row).find(
-    (key) =>
-      key.trim().toLowerCase() === columnName.trim().toLowerCase()
-  );
+              const importData = validData.map((row) => {
+                const providerName = String(
+                  getCellValue(row, "Provider Name") ?? ""
+                ).trim();
 
-  return key ? row[key] : undefined;
-};
-           const importData = validData.map((row) => {
-  const providerName = String(
-    getCellValue(row, "Provider Name") ?? ""
-  ).trim();
+                const website = String(
+                  getCellValue(row, "Website") ?? ""
+                ).trim();
 
-  const website = String(
-    getCellValue(row, "website") ?? ""
-  ).trim();
+                const description = String(
+                  getCellValue(row, "Description") ?? ""
+                ).trim();
 
-  const description = String(
-    getCellValue(row, "Description") ?? ""
-  ).trim();
+                const activeValue = String(
+                  getCellValue(row, "Is Active") ?? ""
+                )
+                  .trim()
+                  .toLowerCase();
 
-  const activeValue = String(
-    getCellValue(row, "IsActive") ?? ""
-  )
-    .trim()
-    .toLowerCase();
+                const isActive =
+                  activeValue === "yes" ||
+                  activeValue === "true" ||
+                  activeValue === "1";
 
-  const isActive =
-    activeValue === "yes" ||
-    activeValue === "true" ||
-    activeValue === "1";
-
-  return {
-    providerName,
-    website: website || null,
-    description: description || null,
-    isActive,
-  };
-});
+                return {
+                  providerName,
+                  website: website || null,
+                  description: description || null,
+                  isActive,
+                };
+              });
 
 console.log(
   "FINAL IMPORT JSON:",

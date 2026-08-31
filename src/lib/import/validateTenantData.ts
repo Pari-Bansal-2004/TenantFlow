@@ -1,3 +1,5 @@
+import { getCellValue } from "./getCellValue";
+
 interface ValidationResult {
   validData: any[];
   errors: string[];
@@ -15,19 +17,31 @@ export function validateTenantData(
 
     const rowErrors: string[] = [];
 
-    if (!row["Tenant Name"]) {
+    const tenantName = String(
+      getCellValue(row, "Tenant Name") ?? ""
+    ).trim();
+    if (!tenantName) {
       rowErrors.push("Tenant Name is required");
     }
 
-    if (!row["Username"]) {
+    const username = String(
+      getCellValue(row, "Username") ?? ""
+    ).trim();
+    if (!username) {
       rowErrors.push("Username is required");
     }
 
-    if (!row["Password"]) {
+    const password = String(
+      getCellValue(row, "Password") ?? ""
+    ).trim();
+    if (!password) {
       rowErrors.push("Password is required");
     }
 
-    if (!row["Provider Name"]) {
+    const providerName = String(
+      getCellValue(row, "Provider Name") ?? ""
+    ).trim();
+    if (!providerName) {
       rowErrors.push("Provider Name is required");
     }
 
@@ -37,14 +51,15 @@ export function validateTenantData(
       );
       return;
     }
-    const username = String(row["Username"] ?? "")
-  .trim()
-  .toLowerCase();
-    if(Usernames.has(username)){
-        errors.push(`Row ${rowNumber}: Duplicate Username "${row["Username"]}" Found in uploaded file.`);
-        return;
+
+    const normalizedUsername = username.toLowerCase();
+    if (Usernames.has(normalizedUsername)) {
+      errors.push(
+        `Row ${rowNumber}: Duplicate Username "${username}" Found in uploaded file.`
+      );
+      return;
     }
-    Usernames.add(username);
+    Usernames.add(normalizedUsername);
 
     validData.push(row);
   });
