@@ -98,7 +98,7 @@ export default function Sidebar() {
       role="dialog"
       aria-modal="true"
       aria-label="Sidebar navigation"
-      className="flex h-full w-64 flex-col border-r border-slate-800 bg-gradient-to-b from-slate-900 to-slate-950 text-slate-200"
+      className="flex h-full w-64 flex-col border-r border-slate-800 bg-gradient-to-b from-slate-900 to-slate-950 text-slate-200 md:border-r-0"
     >
       <div className="border-b border-slate-800 p-6 relative">
         <button
@@ -196,7 +196,7 @@ export default function Sidebar() {
 
   return (
     <>
-      <div className="hidden md:flex md:w-64 md:flex-shrink-0 h-screen sticky top-0">
+      <div className="hidden md:flex md:w-64 md:flex-shrink-0 md:self-stretch md:border-r md:border-slate-800 md:bg-gradient-to-b md:from-slate-900 md:to-slate-950">
         {SidebarContent}
       </div>
 

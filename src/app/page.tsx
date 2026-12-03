@@ -58,7 +58,7 @@ export default function Home() {
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
           <Link href="/" className="flex items-center gap-3">
             <div className="relative h-15 w-30 overflow-hidden rounded-xl">
-              <Image src="/images/mailin-logo.png" alt="Mailin Admin" fill priority className="object-contain" />
+              <Image src="/images/mailin-logo.png" alt="Mailin Admin" fill priority sizes="120px" className="object-contain" />
             </div>
 
           </Link>
